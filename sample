@@ -1,0 +1,79 @@
+Open the shell and create/use a database
+
+// open mongo shell (mongosh) then:
+use musicDB
+// 'musicDB' is the name I chose — you can change it.
+
+
+Create a collection and insert the documents
+
+Best to insert them together with insertMany. Note: JSON objects must not have trailing commas.
+
+db.songs.insertMany([
+  {
+    song: "Babalik Ka Pa Ba",
+    artist: "CHNDTR",
+    album: "Habang Umuulan",
+    released: 2018
+  },
+  {
+    song: "Bulong",
+    artist: "December Avenue",
+    album: "Langit Mong Bughaw",
+    released: 2019
+  },
+  {
+    song: "Bawat Kaluluwa",
+    artist: "IV of Spades",
+    album: "CLAPCLAPCLAP!",
+    released: 2019
+  },
+  {
+    song: "Kathang Isip",
+    artist: "Ben&Ben",
+    album: "Ben&Ben",
+    released: 2017
+  }
+])
+
+
+If you prefer one-by-one:
+
+db.songs.insertOne({ song: "Babalik Ka Pa Ba", artist: "CHNDTR", album: "Habang Umuulan", released: 2018 })
+
+
+MongoDB will auto-create _id for each document.
+
+Verify all documents (nice formatted view)
+
+db.songs.find().pretty()
+
+
+Find songs released in 2017 and 2018
+
+Using $in to match either year:
+
+db.songs.find({ released: { $in: [2017, 2018] } }).pretty()
+
+
+Expected to return the documents for "Kathang Isip" (2017) and "Babalik Ka Pa Ba" (2018).
+
+Delete the document which contains the song "Bawat Kaluluwa"
+
+db.songs.deleteOne({ song: "Bawat Kaluluwa" })
+
+
+The shell returns something like { acknowledged: true, deletedCount: 1 } if it removed one document.
+
+Confirm deletion (optional)
+
+db.songs.find({ song: "Bawat Kaluluwa" }).pretty()
+// should return no documents (empty cursor)
+
+
+Find the document that has a value of "Bulong"
+
+db.songs.find({ song: "Bulong" }).pretty()
+
+
+That will return the document with song: "Bulong" (artist: December Avenue).
